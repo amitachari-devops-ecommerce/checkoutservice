@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     environment {
+        PATH = "/usr/local/go/bin:${env.PATH}"
         IMAGE_NAME = "amitachari/checkoutservice:${GIT_COMMIT}"
     }
 
