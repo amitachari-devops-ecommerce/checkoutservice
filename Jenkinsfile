@@ -9,7 +9,7 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
-                git url: 'https://github.com/ITkannadigaru/checkoutservice.git', branch: 'main'
+                git url: 'https://github.com/amitachari-devops-ecommerce/checkoutservice.git', branch: 'main'
             }
         }
 
@@ -31,7 +31,7 @@ pipeline {
         stage('Login to Docker Hub') {
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'docker-hub-creds',
+                    credentialsId: 'docker_cred',
                     usernameVariable: 'DOCKER_USERNAME',
                     passwordVariable: 'DOCKER_PASSWORD'
                 )]) {
@@ -58,7 +58,7 @@ pipeline {
                             echo "gitops directory exists. Removing it..."
                             rm -rf gitops
                         fi
-                        git clone https://$GIT_USERNAME:$GIT_PASSWORD@github.com/ITkannadigaru/GitOps.git gitops
+                        git clone https://$GIT_USERNAME:$GIT_PASSWORD@github.com/amitachari-devops-ecommerce/GitOps.git gitops
                         cd gitops/base/checkoutservice/
 
                         git config user.email "jenkins@ci.com"
